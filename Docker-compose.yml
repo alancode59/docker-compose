@@ -1,0 +1,31 @@
+# Define la versión de Docker Compose utilizada
+version: '3.8'
+
+services:
+  # Servicio de base de datos MongoDB
+  mongo:
+    image: mongo:8
+    container_name: mongo-db-pr
+    ports:
+      - "28017:27017"  # Expone MongoDB al host
+    volumes:
+      - mongo_data:/data/db  # Persistencia de datos
+
+  # Servicio de la aplicación Flask
+  flask-app:
+    build: ./flask-app  # Construcción de la imagen desde el código fuente
+    container_name: flask-docker
+    ports:
+      - "5000:5000"  # Exposición del servicio web
+    depends_on:
+      - mongo  # Asegura el arranque previo de MongoDB
+    volumes:
+      - ./flask-app:/app  # Sincronización de código para desarrollo
+    environment:
+      - MONGO_URI=${MONGO_URI}        # URI de conexión a MongoDB
+      - FLASK_DEBUG=${FLASK_DEBUG}    # Activa el modo debug y hot reload
+      - FLASK_ENV=${FLASK_ENV}        # Define el entorno de ejecución
+
+# Definición de volumen para persistencia
+volumes:
+  mongo_data:

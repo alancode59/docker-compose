@@ -1,0 +1,4 @@
+# Listamos las librerías que necesitamos
+# Flsk para la app web y pymongo, para poder interactuar con MongoDB desde Python
+flask
+pymongo
